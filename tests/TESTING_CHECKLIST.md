@@ -1,0 +1,1459 @@
+# UserManagement Repository Testing Checklist
+
+- Test `BaseRepository` methods thoroughly (CRUD, filter, pagination, error cases).
+- Do not add dedicated unit tests for repository classes that only pass constructor args to `BaseRepository`.
+- Add unit tests for a specific repository only when it has custom behavior (custom queries, joins, transaction flows, domain-specific rules).
+- Add/keep smoke tests that verify DI bindings: `Repository/*Interface` resolves to `Repository/Eloquent/*`.
+- Prioritize feature/integration tests for critical business flows over repetitive constructor-only repository tests.
+
+# TESTING CHECKLIST
+
+Generated from existing test files under `tests/Feature` and `tests/Unit`. This checklist reflects currently written test cases.
+
+## Summary
+
+- Total test files: **254**
+- Feature test files: **127**
+- Unit test files: **127**
+- Total extracted test cases (methods): **1094**
+- Extracted Feature test cases: **455**
+- Extracted Unit test cases: **639**
+
+## Feature Tests By Module/Feature
+
+### AdminModule (13 files, 84 test cases)
+
+- `tests/Feature/AdminModule/AdminCashCollectTest.php`
+  - `test_admin_can_collect_cash_from_driver`
+  - `test_admin_view_collect_cash_from_driver`
+- `tests/Feature/AdminModule/AdminConfigurationTest.php`
+  - `test_admin_get_notification_configuration_success_200`
+  - `test_admin_store_notification_configuration_success_302`
+  - `test_admin_store_push_notification_success_302`
+  - `test_admin_get_payment_configuration_success_200`
+  - `test_admin_update_payment_configuration_success_200`
+  - `test_admin_get_sms_configuration_success_200`
+  - `test_admin_update_sms_configuration_success_200`
+  - `test_admin_get_email_configuration_success_200`
+  - `test_admin_update_email_configuration_success_302`
+  - `test_admin_get_recaptcha_configuration_success_200`
+  - `test_admin_update_recaptcha_configuration_success_302`
+  - `test_admin_get_google_map_configuration_success_200`
+  - `test_admin_update_google_map_configuration_success_302`
+- `tests/Feature/AdminModule/AdminCustomerWalletTest.php`
+  - `test_admin_can_view_wallet_transactions`
+  - `test_admin_can_add_fund_to_customer_wallet`
+- `tests/Feature/AdminModule/AdminDashboardTest.php`
+  - `test_admin_can_view_dashboard`
+- `tests/Feature/AdminModule/AdminEmployeeRoleTest.php`
+  - `test_admin_can_view_role_list`
+  - `test_admin_can_store_role`
+  - `test_admin_can_update_role`
+  - `test_admin_can_delete_role`
+- `tests/Feature/AdminModule/AdminManagementTest.php`
+  - `test_admin_get_page_index`
+  - `test_admin_get_recent_trip_activity`
+  - `test_admin_get_leader_board_driver`
+  - `test_admin_get_leader_board_customer`
+  - `test_admin_get_earning_statistics`
+  - `test_admin_get_zone_wise_statistics`
+  - `test_admin_get_seen_notification`
+  - `test_admin_get_notifications`
+  - `test_admin_get_locale`
+- `tests/Feature/AdminModule/AdminSettingControllerTest.php`
+  - `test_admin_get_profile_settings`
+  - `test_admin_post_update_profile`
+- `tests/Feature/AdminModule/AdminSocialMediaTest.php`
+  - `test_admin_get_social_media_success_200`
+  - `test_admin_store_social_link_success_302`
+  - `test_admin_update_social_link_success_302`
+  - `test_admin_update_social_link_status_success_200`
+  - `test_admin_delete_social_link_success_200`
+  - `test_admin_get_business_pages_success_200`
+  - `test_admin_update_business_pages_success_302`
+  - `test_admin_get_intro_section_success_200`
+  - `test_admin_update_intro_section_success_302`
+  - `test_admin_get_our_solutions_success_200`
+  - `test_admin_update_our_solutions_intro_success_302`
+  - `test_admin_add_our_solutions_item_success_302`
+  - `test_admin_update_our_solutions_status_success_200`
+  - `test_admin_get_business_statistics_success_200`
+  - `test_admin_update_business_statistics_success_302`
+  - `test_admin_get_testimonial_success_200`
+  - `test_admin_update_testimonial_success_302`
+  - `test_admin_update_testimonial_status_success_200`
+  - `test_admin_get_cta_success_200`
+  - `test_admin_update_cta_success_302`
+- `tests/Feature/AdminModule/AdminSystemSettingTest.php`
+  - `test_admin_get_environment_setup_success_200`
+  - `test_admin_get_clean_database_success_200`
+  - `test_admin_get_languages_success_200`
+  - `test_admin_add_new_language_success_302`
+  - `test_admin_update_language_status_success_200`
+  - `test_admin_update_default_language_success_200`
+  - `test_admin_delete_language_success_302`
+  - `test_admin_get_translate_page_success_200`
+  - `test_admin_update_translation_success_302`
+- `tests/Feature/AdminModule/AdminTripControllerTest.php`
+  - `test_admin_can_view_trip_list`
+  - `test_admin_can_export_trips`
+- `tests/Feature/AdminModule/AdminTripFareRoutesTest.php`
+  - `test_admin_view_trip_fare_index`
+  - `test_admin_trip_fare_create_invalid_zone`
+  - `test_admin_trip_fare_create_success`
+  - `test_admin_trip_fare_store_success`
+  - `test_admin_parcel_fare_index`
+  - `test_admin_parcel_fare_create_invalid_zone`
+  - `test_admin_parcel_fare_create_success`
+  - `test_admin_parcel_fare_store_success`
+- `tests/Feature/AdminModule/AdminUserManagementTest.php`
+  - `test_admin_can_view_driver_list`
+  - `test_admin_can_view_employee_list`
+  - `test_admin_can_store_new_employee`
+  - `test_admin_can_update_employee`
+  - `test_admin_can_delete_employee`
+- `tests/Feature/AdminModule/AdminWithdrawalMethodTest.php`
+  - `test_admin_can_view_withdraw_methods_index_200`
+  - `test_admin_can_view_create_withdraw_methods_200`
+  - `test_admin_can_store_withdraw_method`
+  - `test_admin_can_view_edit_withdraw_methods`
+  - `test_admin_can_update_default_status_200`
+  - `test_admin_can_update_active_status_200`
+  - `test_admin_can_delete_withdraw_method`
+
+### AuthManagement (4 files, 27 test cases)
+
+- `tests/Feature/AuthManagement/AuthManagementTest.php`
+  - `test_get_admin_login_page`
+  - `test_post_admin_login`
+  - `test_get_admin_logout`
+  - `test_customer_registration_success_200`
+  - `test_customer_forget_password_success_200`
+  - `test_customer_reset_password_success_200`
+  - `test_customer_send_otp_success_200`
+  - `test_customer_otp_login_success_200`
+- `tests/Feature/AuthManagement/BroadcastingAuthTest.php`
+  - `test_private_account_approved_pusher_channel_success`
+  - `test_private_ride_accepted_pusher_channel_success`
+  - `test_private_customer_trip_request_pusher_channel_success`
+  - `test_private_bid_rejected_pusher_channel_success`
+  - `test_private_withdraw_rejected_pusher_channel_success`
+  - `test_private_customer_trip_cancelled_pusher_channel_success`
+  - `test_private_another_driver_trip_accepted_pusher_channel_success`
+  - `test_private_customer_coupon_applied_pusher_channel_success`
+  - `test_private_customer_coupon_removed_pusher_channel_success`
+  - `test_private_trip_waited_message_pusher_channel_success`
+- `tests/Feature/AuthManagement/CustomerAuthTest.php`
+  - `test_get_admin_login_page`
+  - `test_post_admin_login`
+  - `test_get_admin_logout`
+  - `test_customer_registration_success_200`
+  - `test_customer_forget_password_success_200`
+  - `test_customer_reset_password_success_200`
+  - `test_customer_send_otp_success_200`
+  - `test_customer_otp_login_success_200`
+- `tests/Feature/AuthManagement/DriverAuthTest.php`
+  - `test_driver_registration_success_200`
+
+### BusinessManagement (4 files, 19 test cases)
+
+- `tests/Feature/BusinessManagement/AdminTripFareSettingTest.php`
+  - `test_admin_store_trip_fare_setting_success_302`
+  - `test_admin_store_cancellation_reason_success_302`
+  - `test_admin_get_edit_cancellation_reason_success_200`
+  - `test_admin_update_cancellation_reason_success_302`
+  - `test_admin_delete_cancellation_reason_success_302`
+  - `test_admin_update_cancellation_reason_status_success_200`
+- `tests/Feature/BusinessManagement/ApiConfigEndpointsTest.php`
+  - `test_customer_get_cancellation_reason_list`
+  - `test_customer_get_payment_methods`
+  - `test_customer_get_pages`
+  - `test_customer_place_api_autocomplete`
+  - `test_customer_distance_api`
+- `tests/Feature/BusinessManagement/ApiConfigurationTest.php`
+  - `test_api_customer_get_configuration_success_200`
+  - `test_api_driver_get_configuration_success_200`
+- `tests/Feature/BusinessManagement/BusinessManagementTest.php`
+  - `test_business_module_web_get_setup_info`
+  - `test_business_module_web_get_setup_driver`
+  - `test_business_module_web_get_setup_customer`
+  - `test_business_module_web_get_setup_tripfare_penalty`
+  - `test_business_module_web_get_setup_tripfare_trips`
+  - `test_business_module_web_get_setup_info_setting`
+
+### ChattingManagement (10 files, 20 test cases)
+
+- `tests/Feature/ChattingManagement/CustomerChatCreateChannelTest.php`
+  - `test_customer_chat_create_channel_new_success_200`
+  - `test_customer_chat_create_channel_to_user_not_found_4xx`
+- `tests/Feature/ChattingManagement/CustomerChatFindChannelTest.php`
+  - `test_customer_chat_find_channel_success_200`
+  - `test_customer_chat_find_channel_not_found_500_or_404`
+- `tests/Feature/ChattingManagement/CustomerChatGetConversationTest.php`
+  - `test_customer_chat_conversation_success_200`
+  - `test_customer_chat_conversation_invalid_channel_4xx`
+- `tests/Feature/ChattingManagement/CustomerChatListChannelTest.php`
+  - `test_customer_chat_channel_list_success_200`
+  - `test_customer_chat_channel_list_empty_200`
+- `tests/Feature/ChattingManagement/CustomerChatSendMessageTest.php`
+  - `test_customer_chat_send_message_success_200`
+  - `test_customer_chat_send_message_trip_not_found_500`
+- `tests/Feature/ChattingManagement/DriverChatCreateChannelTest.php`
+  - `test_driver_chat_create_channel_new_success_200`
+  - `test_driver_chat_create_channel_to_user_not_found_4xx`
+- `tests/Feature/ChattingManagement/DriverChatFindChannelTest.php`
+  - `test_driver_chat_find_channel_success_200`
+  - `test_driver_chat_find_channel_not_found_500_or_404`
+- `tests/Feature/ChattingManagement/DriverChatGetConversationTest.php`
+  - `test_driver_chat_conversation_success_200`
+  - `test_driver_chat_conversation_invalid_channel_4xx`
+- `tests/Feature/ChattingManagement/DriverChatListChannelTest.php`
+  - `test_driver_chat_channel_list_success_200`
+  - `test_driver_chat_channel_list_empty_200`
+- `tests/Feature/ChattingManagement/DriverChatSendMessageTest.php`
+  - `test_driver_chat_send_message_success_200`
+  - `test_driver_chat_send_message_trip_not_found_500`
+
+### Gateways (1 files, 1 test cases)
+
+- `tests/Feature/Gateways/PaymentConfigTest.php`
+  - `test_get_payment_config_success_200`
+
+### General (2 files, 3 test cases)
+
+- `tests/Feature/DatabaseTest.php`
+  - `test_connect_db`
+- `tests/Feature/HealthCheckTest.php`
+  - `test_cache_redis`
+  - `test_notification_fcm`
+
+### ParcelManagement (8 files, 15 test cases)
+
+- `tests/Feature/ParcelManagement/CustomerCreateTripParcelTest.php`
+  - `test_api_customer_create_parcel_request_success`
+  - `test_api_customer_create_parcel_request_unauthorized`
+- `tests/Feature/ParcelManagement/CustomerGetParcelCategoryTest.php`
+  - `test_api_customer_get_list_parcel_categories_success`
+  - `test_api_customer_get_parcel_category_list_unauthorized`
+- `tests/Feature/ParcelManagement/CustomerGetParcelSuggestedTest.php`
+  - `test_customer_get_parcel_suggested_success`
+  - `test_customer_get_trip_parcel_suggested_unauthorized`
+- `tests/Feature/ParcelManagement/CustomerGetParcelTrackDriverTest.php`
+  - `test_customer_get_parcel_track_driver_success`
+  - `test_customer_get_trip_parcel_detail_unauthorized`
+- `tests/Feature/ParcelManagement/CustomerGetParcelVehicleTest.php`
+  - `test_api_customer_get_list_parcel_vehicles_success`
+  - `test_api_customer_get_parcel_vehicle_list_unauthorized`
+- `tests/Feature/ParcelManagement/CustomerGetTripParcelDetailTest.php`
+  - `test_customer_get_trip_parcel_detail_success`
+  - `test_customer_get_trip_parcel_detail_unauthorized`
+- `tests/Feature/ParcelManagement/CustomerGetTripParcelListTest.php`
+  - `test_customer_get_trip_parcel_list_success`
+  - `test_customer_get_trip_parcel_detail_unauthorized`
+- `tests/Feature/ParcelManagement/DriverUpdateTripParcelStatusTest.php`
+  - `test_customer_updat_trip_parcel_status_success`
+
+### PromotionManagement (5 files, 27 test cases)
+
+- `tests/Feature/PromotionManagement/AdminBannerSetupTest.php`
+  - `test_admin_get_banner_setup_index_success_200`
+  - `test_admin_store_banner_success_302`
+  - `test_admin_get_edit_banner_success_200`
+  - `test_admin_update_banner_success_302`
+  - `test_admin_delete_banner_success_200`
+  - `test_admin_update_banner_status_success_200`
+  - `test_admin_get_trashed_banners_success_200`
+  - `test_admin_restore_banner_success_302`
+- `tests/Feature/PromotionManagement/AdminCouponSetupTest.php`
+  - `test_admin_get_coupon_setup_index_success_200`
+  - `test_admin_get_create_coupon_success_200`
+  - `test_admin_store_coupon_success_302`
+  - `test_admin_get_edit_coupon_success_200`
+  - `test_admin_update_coupon_success_302`
+  - `test_admin_delete_coupon_success_200`
+- `tests/Feature/PromotionManagement/AdminDiscountSetupTest.php`
+  - `test_admin_get_discount_setup_index_success_200`
+  - `test_admin_get_create_discount_success_200`
+  - `test_admin_store_discount_success_302`
+  - `test_admin_get_edit_discount_success_200`
+  - `test_admin_update_discount_success_302`
+  - `test_admin_delete_discount_success_200`
+  - `test_admin_update_discount_status_success_200`
+- `tests/Feature/PromotionManagement/CustomerCouponTest.php`
+  - `test_customer_banner_list_success_200`
+  - `test_customer_banner_update_redirection_count_success_200`
+  - `test_customer_coupon_list_success_200`
+  - `test_customer_coupon_apply_success_200`
+  - `test_customer_coupon_apply_missing_pickup_coordinates`
+- `tests/Feature/PromotionManagement/CustomerDiscountTest.php`
+  - `test_customer_discount_list_success_200`
+
+### ReviewModule (2 files, 8 test cases)
+
+- `tests/Feature/ReviewModule/CustomerReviewTest.php`
+  - `test_customer_review_list_success_200`
+  - `test_customer_review_list_with_saved_filter_200`
+  - `test_customer_review_store_success_200`
+  - `test_customer_review_check_submission_success_200`
+  - `test_customer_review_check_submission_missing_trip_id_400`
+- `tests/Feature/ReviewModule/DriverReviewTest.php`
+  - `test_driver_review_list_success_200`
+  - `test_driver_review_store_success_200`
+  - `test_driver_review_save_success_200`
+
+### TransactionManagement (4 files, 15 test cases)
+
+- `tests/Feature/TransactionManagement/CustomerGetListTransactionTest.php`
+  - `test_api_customer_get_list_transaction_success`
+  - `test_api_customer_get_list_transaction_unauthorized`
+  - `test_api_customer_get_list_transaction_no_record`
+  - `test_customer_can_filter_transactions_by_type`
+- `tests/Feature/TransactionManagement/DriverGetListTransactionPayableTest.php`
+  - `test_api_driver_get_list_transaction_payable_success`
+  - `test_api_driver_get_list_transaction_payable_unauthorized`
+  - `test_api_driver_get_list_transaction_payable_no_record`
+  - `test_api_driver_get_list_transaction_payable_missing_param`
+- `tests/Feature/TransactionManagement/DriverGetListTransactionTest.php`
+  - `test_api_driver_get_list_transaction_success`
+  - `test_api_driver_get_list_transaction_unauthorized`
+  - `test_api_driver_get_list_transaction_no_record`
+- `tests/Feature/TransactionManagement/DriverGetListTransactionWalletTest.php`
+  - `test_api_driver_get_list_transaction_wallet_success`
+  - `test_api_driver_get_list_transaction_wallet_unauthorized`
+  - `test_api_driver_get_list_transaction_wallet_no_record`
+  - `test_api_driver_get_list_transaction_payable_missing_param`
+
+### TripManagement (41 files, 132 test cases)
+
+- `tests/Feature/TripManagement/CustomerDigitalPaymentTest.php`
+  - `test_customer_digital_payment_returns_methods_for_valid_trip`
+  - `test_customer_digital_payment_validation_error_when_missing_trip_request_id`
+  - `test_customer_digital_payment_returns_404_for_nonexistent_trip`
+- `tests/Feature/TripManagement/CustomerDriversNearMeTest.php`
+  - `test_customer_can_get_drivers_near_me_success`
+  - `test_customer_get_drivers_near_me_unauthorized`
+  - `test_customer_get_drivers_near_me_missing_zone_id`
+  - `test_customer_get_drivers_near_me_outside_search_radius`
+  - `test_customer_get_drivers_near_me_invalid_coordinates`
+  - `test_customer_get_drivers_near_me_missing_coordinates`
+  - `test_customer_get_drivers_near_me_offline_drivers_excluded`
+  - `test_customer_get_drivers_near_me_drivers_on_trip_excluded`
+  - `test_customer_get_drivers_near_me_different_search_radius`
+  - `test_customer_get_drivers_near_me_no_drivers_in_zone`
+  - `test_customer_get_drivers_near_me_response_structure`
+- `tests/Feature/TripManagement/CustomerGetEstimatedFareTest.php`
+  - `test_customer_can_get_estimated_fare_success`
+  - `test_customer_get_estimated_fare_missing_fields`
+  - `test_customer_get_estimated_fare_unauthorized`
+- `tests/Feature/TripManagement/CustomerGetFinalFareTest.php`
+  - `test_api_customer_get_final_fare_success`
+  - `test_api_customer_get_final_fare_unauthorized`
+  - `test_api_customer_get_final_fare_invalid_trip_request_id`
+- `tests/Feature/TripManagement/CustomerGetListBiddingTest.php`
+  - `test_api_customer_get_list_bidding_of_trip_request_success`
+  - `test_api_customer_get_list_bidding_unauthorized`
+  - `test_api_customer_get_list_bidding_invalid_trip_request_id`
+- `tests/Feature/TripManagement/CustomerGetRideDetailTest.php`
+  - `test_api_customer_get_ride_detail_success`
+  - `test_api_customer_get_trip_details_unauthorized`
+  - `test_api_customer_get_trip_details_invalid_trip_request_id`
+- `tests/Feature/TripManagement/CustomerGetRideListTest.php`
+  - `test_api_customer_get_ride_list_success`
+  - `test_api_customer_get_ride_list_unauthorized`
+  - `test_api_customer_get_ride_list_empty`
+- `tests/Feature/TripManagement/CustomerGetRidePaymentTest.php`
+  - `test_api_customer_get_ride_payment_success`
+  - `test_api_customer_get_ride_payment_validation_error_when_missing_trip_request_id`
+  - `test_api_customer_get_ride_payment_validation_error_for_invalid_payment_method`
+  - `test_api_customer_get_ride_payment_requires_authentication`
+- `tests/Feature/TripManagement/CustomerIgnoreBiddingTest.php`
+  - `test_api_customer_ignore_bidding_of_trip_request_success`
+  - `test_api_customer_ignore_bidding_missing_bidding_id`
+  - `test_api_customer_ignore_bidding_bidding_not_found`
+  - `test_api_customer_ignore_bidding_unauthorized`
+- `tests/Feature/TripManagement/CustomerIgnoreMultiBiddingTest.php`
+  - `test_api_customer_ignore_multi_bidding_request_success`
+  - `test_api_customer_ignore_multi_bidding_missing_trip_request_id`
+  - `test_api_customer_ignore_multi_bidding_have_bidding_ids_is_null`
+  - `test_api_customer_ignore_multi_bidding_missing_bidding_ids`
+- `tests/Feature/TripManagement/CustomerParcelOngoingListTest.php`
+  - `test_api_customer_parcel_ongoing_list_success`
+  - `test_api_customer_parcel_ongoing_list_unauthorized`
+- `tests/Feature/TripManagement/CustomerParcelUnpaidListTest.php`
+  - `test_api_customer_parcel_unpaid_list_success`
+  - `test_api_customer_parcel_unpaid_list_unauthorized`
+- `tests/Feature/TripManagement/CustomerRideApplyCouponTest.php`
+  - `test_api_customer_ride_apply_coupon_success`
+  - `test_api_customer_ride_apply_coupon_unauthorized`
+  - `test_api_customer_ride_apply_invalid_coupon_code`
+- `tests/Feature/TripManagement/CustomerRideArrivalTimeTest.php`
+  - `test_api_customer_set_arrival_time_success`
+  - `test_api_customer_set_arrival_time_unauthorized`
+  - `test_api_customer_set_arrival_time_invalid_trip_request_id`
+- `tests/Feature/TripManagement/CustomerRideCancelCouponTest.php`
+  - `test_api_customer_ride_cancel_coupon_success`
+  - `test_api_customer_ride_cancel_coupon_without_add_coupon`
+- `tests/Feature/TripManagement/CustomerRideCoordinateArrivalTest.php`
+  - `test_api_customer_set_coordinate_arrival_success`
+  - `test_api_customer_set_coordinate_arrival_unauthorized`
+- `tests/Feature/TripManagement/CustomerRideCreateTest.php`
+  - `test_api_customer_create_ride_request_success`
+  - `test_api_customer_create_ride_request_missing_required_fields`
+  - `test_api_customer_create_ride_request_error_too_large`
+  - `test_api_customer_create_ride_request_invalid_type`
+  - `test_api_customer_create_ride_request_unauthorized`
+- `tests/Feature/TripManagement/CustomerRideResumeStatusTest.php`
+  - `test_api_customer_get_ride_resume_status_success`
+  - `test_api_customer_get_ride_resume_status_unauthorized`
+  - `test_api_customer_get_ride_resume_status_no_ongoing_trip`
+- `tests/Feature/TripManagement/CustomerRideTrackLocationTest.php`
+  - `test_customer_ride_track_location_success`
+  - `test_customer_track_location_validation_error_missing_fields`
+  - `test_customer_track_location_validation_error_invalid_coordinates`
+- `tests/Feature/TripManagement/CustomerRideTripActionTest.php`
+  - `test_api_customer_accept_bidding_of_trip_request_success`
+  - `test_api_customer_reject_bidding_of_trip_request_success`
+  - `test_api_customer_trip_action_unauthorized`
+  - `test_api_customer_trip_action_invalid_trip_request_id`
+- `tests/Feature/TripManagement/CustomerRideUpdateStatusTest.php`
+  - `test_api_customer_update_status_completed_success`
+  - `test_api_customer_update_status_cancelled_success`
+- `tests/Feature/TripManagement/DriverBidTripRequestTest.php`
+  - `test_api_driver_bidding_submit_success`
+  - `test_api_driver_bidding_submit_fail_bid_too_large`
+  - `test_api_driver_bidding_submit_fail_minimum_bid`
+- `tests/Feature/TripManagement/DriverGetFinalFareTest.php`
+  - `test_api_driver_get_final_fare_success`
+  - `test_api_customer_get_final_fare_unauthorized`
+  - `test_api_customer_get_final_fare_invalid_trip_request_id`
+- `tests/Feature/TripManagement/DriverGetListTripRequestTest.php`
+  - `test_api_driver_get_list_trip_request_success`
+  - `test_api_driver_get_list_trip_request_unauthorized`
+  - `test_api_driver_get_list_trip_request_empty`
+- `tests/Feature/TripManagement/DriverGetRidePaymentTest.php`
+  - `test_api_driver_get_ride_payment_success`
+  - `test_api_driver_get_ride_payment_validation_error_when_missing_trip_request_id`
+  - `test_api_driver_get_ride_payment_validation_error_for_invalid_payment_method`
+  - `test_api_driver_get_ride_payment_requires_authentication`
+- `tests/Feature/TripManagement/DriverGetTripOverViewTest.php`
+  - `test_api_driver_get_overview_filter_this_week_success`
+  - `test_api_driver_get_overview_filter_today_success`
+  - `test_api_driver_get_overview_filter_last_week_success`
+- `tests/Feature/TripManagement/DriverLastRideDetailsTest.php`
+  - `test_driver_last_ride_details_trip_request_not_found`
+  - `test_driver_last_ride_details_success`
+  - `test_driver_last_ride_details_unauthenticated`
+  - `test_driver_last_ride_details_invalid_payload`
+- `tests/Feature/TripManagement/DriverParcelOngoingListTest.php`
+  - `test_api_driver_parcel_ongoing_list_success`
+  - `test_api_driver_parcel_ongoing_list_unauthorized`
+- `tests/Feature/TripManagement/DriverParcelUnpaidListTest.php`
+  - `test_api_driver_parcel_unpaid_list_success`
+  - `test_api_driver_parcel_unpaid_list_unauthorized`
+- `tests/Feature/TripManagement/DriverRideArrivalTimeTest.php`
+  - `test_api_driver_set_arrival_time_success`
+  - `test_api_driver_set_arrival_time_unauthorized`
+  - `test_api_driver_set_arrival_time_invalid_trip_request_id`
+- `tests/Feature/TripManagement/DriverRideCoordinateArrivalTest.php`
+  - `test_api_driver_set_coordinate_arrival_success`
+  - `test_api_driver_set_coordinate_arrival_unauthorized`
+- `tests/Feature/TripManagement/DriverRideIgnoreNotificationTest.php`
+  - `test_api_driver_ignore_notification_success`
+- `tests/Feature/TripManagement/DriverRideResumeStatusTest.php`
+  - `test_api_driver_get_ride_resume_status_success`
+  - `test_api_driver_get_ride_resume_status_unauthorized`
+  - `test_api_driver_get_ride_resume_status_no_ongoing_trip`
+- `tests/Feature/TripManagement/DriverRideTrackLocationTest.php`
+  - `test_driver_ride_track_location_success`
+  - `test_driver_track_location_validation_error_missing_fields`
+  - `test_driver_track_location_validation_error_invalid_coordinates`
+- `tests/Feature/TripManagement/DriverRideWaitingTripTest.php`
+  - `test_api_driver_update_ride_waiting_pause_success`
+  - `test_api_driver_update_ride_waiting_pause_unauthorized`
+  - `test_api_driver_update_ride_waiting_pause_invalid_trip_request_id`
+- `tests/Feature/TripManagement/DriverTripMatchOtpTest.php`
+  - `test_api_driver_trip_match_otp_success`
+  - `test_api_driver_trip_not_match_otp_success`
+  - `test_api_driver_trip_match_otp_unauthorized`
+  - `test_api_driver_trip_miss_driver_not_match_otp_fail`
+- `tests/Feature/TripManagement/DriverTripRequestActionTest.php`
+  - `test_api_driver_action_accept_bid_trip_request_success`
+  - `test_api_driver_trip_action_invalid_action`
+  - `test_api_driver_trip_action_missing_trip_request_id`
+- `tests/Feature/TripManagement/DriverTripUpdateStatusTest.php`
+  - `test_api_driver_trip_update_status_cancelled_success`
+  - `test_api_driver_trip_update_status_cancelled_unauthenticated`
+  - `test_api_driver_trip_update_status_complete_success`
+  - `test_api_driver_trip_update_status_completed_unauthenticated`
+- `tests/Feature/TripManagement/PusherLogControllerTest.php`
+  - `test_message_logs_requires_channel_name`
+  - `test_message_logs_returns_logs_for_channel`
+  - `test_message_logs_filters_by_date`
+  - `test_message_logs_validates_after_date_format`
+- `tests/Feature/TripManagement/TripControllerTest.php`
+  - `test_update_payment_status`
+  - `test_update_payment_status_validation_error`
+  - `test_update_payment_status_invalid_trip`
+  - `test_driver_status_remains_on_trip_with_other_unpaid_trips`
+- `tests/Feature/TripManagement/TripInfomationTest.php`
+  - `test_api_driver_get_pending_ride_list_success`
+  - `test_api_driver_get_ride_detail_success`
+
+### UserManagement (18 files, 61 test cases)
+
+- `tests/Feature/UserManagement/AdminCustomerLevelTest.php`
+  - `test_admin_customer_level_get_index_page`
+  - `test_admin_customer_level_get_create_page`
+  - `test_admin_customer_level_post_store_level`
+  - `test_admin_customer_level_get_edit_page`
+  - `test_admin_customer_level_put_update`
+  - `test_admin_customer_level_get_log`
+- `tests/Feature/UserManagement/AdminCustomerTest.php`
+  - `test_admin_customer_get_index_page`
+  - `test_admin_customer_get_create_page`
+  - `test_admin_customer_post_store`
+  - `test_admin_customer_get_show`
+  - `test_admin_customer_put_update_info`
+- `tests/Feature/UserManagement/AdminDriverLevelTest.php`
+  - `test_admin_driver_post_store_level`
+- `tests/Feature/UserManagement/AdminDriverTest.php`
+  - `test_admin_driver_get_index`
+  - `test_admin_driver_get_create`
+  - `test_admin_driver_post_store`
+- `tests/Feature/UserManagement/ApiCustomerTest.php`
+  - `test_api_customer_auth_login_success`
+  - `test_api_customer_get_info_success`
+  - `test_api_customer_update_fcm_token_success`
+  - `test_api_customer_get_config_geocode_success`
+  - `test_api_customer_get_zone_by_id_success`
+  - `test_api_customer_update_profile_success_200`
+- `tests/Feature/UserManagement/ApiDriverTest.php`
+  - `test_api_driver_get_info_success`
+  - `test_api_driver_store_live_location_success`
+  - `test_api_driver_update_online_status_without_time_track_success`
+  - `test_api_driver_update_offline_status_after_turn_on_success`
+  - `test_api_driver_get_zone_by_id_success`
+  - `test_api_driver_update_profile_success_200`
+  - `test_api_driver_update_profile_with_status_403`
+  - `test_api_driver_get_notification_success`
+  - `test_api_driver_get_transaction_list_success`
+  - `test_api_driver_update_profile_cloud_storage_success_200`
+- `tests/Feature/UserManagement/CustomerAddressTest.php`
+  - `test_customer_get_all_addresses_success_200`
+  - `test_customer_add_address_success_200`
+  - `test_customer_update_address_success_200`
+  - `test_customer_delete_address_success_200`
+- `tests/Feature/UserManagement/CustomerCovertLoyaltyPointsTest.php`
+  - `test_customer_convert_loyalty_point_success`
+  - `test_customer_convert_loyalty_point_list_unauthorized`
+- `tests/Feature/UserManagement/CustomerGetLevelListTest.php`
+  - `test_customer_get_level_list_success`
+- `tests/Feature/UserManagement/CustomerGetLoyaltyPointListTest.php`
+  - `test_customer_get_loyalty_point_list_success`
+  - `test_customer_get_loyalty_point_list_unauthorized`
+- `tests/Feature/UserManagement/DriverConvertLoyaltyPointsTest.php`
+  - `test_driver_convert_loyalty_point_success`
+  - `test_driver_convert_loyalty_point_unauthorized`
+- `tests/Feature/UserManagement/DriverGetLevelListTest.php`
+  - `test_driver_get_level_list_success`
+- `tests/Feature/UserManagement/DriverGetLoyaltyPointListTest.php`
+  - `test_driver_get_loyalty_point_list_success`
+  - `test_driver_get_loyalty_point_list_unauthorized`
+- `tests/Feature/UserManagement/DriverHandleActivityTest.php`
+  - `test_driver_get_my_activity_success_200`
+  - `test_driver_get_leaderboard_success_200`
+  - `test_driver_get_daily_income_success_200`
+  - `test_driver_get_income_statement_success_200`
+- `tests/Feature/UserManagement/DriverHandleTrackingTest.php`
+  - `test_driver_store_time_tracking_success_200`
+  - `test_driver_update_online_status_success_200`
+- `tests/Feature/UserManagement/DriverWithdrawMethodInfoTest.php`
+  - `test_driver_get_withdraw_method_info_list_success_200`
+  - `test_driver_update_withdraw_method_info_success_200`
+  - `test_driver_delete_withdraw_method_info_success_200`
+  - `test_driver_get_settled_withdraw_requests_success_200`
+- `tests/Feature/UserManagement/DriverWithdrawTest.php`
+  - `test_api_driver_get_withdraw_method_success`
+  - `test_driver_create_withdraw_request_success_200`
+  - `test_driver_get_pending_withdraw_requests_success_200`
+  - `test_driver_create_withdraw_method_info_success_200`
+- `tests/Feature/UserManagement/UserHandleNotificationTest.php`
+  - `test_customer_get_notification_list_success_200`
+  - `test_driver_get_notification_list_success_200`
+
+### VehicleManagement (3 files, 27 test cases)
+
+- `tests/Feature/VehicleManagement/ApiDriverVehicleTest.php`
+  - `test_driver_get_vehicle_metadata_lists`
+  - `test_driver_register_vehicle`
+- `tests/Feature/VehicleManagement/VehicleAttributeTest.php`
+  - `test_admin_vehicle_attribute_get_brand`
+  - `test_admin_vehicle_attribute_store_brand`
+  - `test_admin_vehicle_attribute_get_edit_brand`
+  - `test_admin_vehicle_attribute_put_update_brand`
+  - `test_admin_vehicle_attribute_soft_delete_brand`
+  - `test_admin_vehicle_attribute_status_brand`
+  - `test_admin_vehicle_get_attribute_brand_trashed`
+  - `test_admin_vehicle_attribute_restore_brand`
+  - `test_admin_vehicle_attribute_get_model`
+  - `test_admin_vehicle_attribute_store_model`
+  - `test_admin_vehicle_attribute_get_edit_model`
+  - `test_admin_vehicle_attribute_put_update_model`
+  - `test_admin_vehicle_attribute_soft_delete_model`
+  - `test_admin_vehicle_attribute_get_trashed_brand`
+  - `test_admin_vehicle_attribute_get_restore_model`
+  - `test_admin_vehicle_attribute_hard_delete_model`
+  - `test_admin_vehicle_attribute_get_categories`
+  - `test_admin_vehicle_attribute_store_categories`
+  - `test_admin_vehicle_attribute_get_edit_category`
+  - `test_admin_vehicle_attribute_put_update_category`
+  - `test_admin_vehicle_attribute_soft_delete_category`
+  - `test_admin_vehicle_attribute_get_trashed_category`
+  - `test_admin_vehicle_attribute_restore_category`
+- `tests/Feature/VehicleManagement/VehicleManagementTest.php`
+  - `test_admin_vehicle_get_index`
+  - `test_admin_vehicle_get_create`
+
+### ZoneManagement (12 files, 16 test cases)
+
+- `tests/Feature/ZoneManagement/ZoneDestroyTest.php`
+  - `test_admin_can_soft_delete_zone`
+- `tests/Feature/ZoneManagement/ZoneEditTest.php`
+  - `test_admin_can_view_zone_edit_form`
+  - `test_zone_edit_with_invalid_zone_id`
+- `tests/Feature/ZoneManagement/ZoneExportTest.php`
+  - `test_admin_can_export_zones_as_excel`
+- `tests/Feature/ZoneManagement/ZoneGetListTest.php`
+  - `test_admin_can_get_zones_as_json`
+- `tests/Feature/ZoneManagement/ZoneIndexTest.php`
+  - `test_admin_can_view_zone_index_page`
+  - `test_zone_index_displays_paginated_zones`
+- `tests/Feature/ZoneManagement/ZoneLogTest.php`
+  - `test_admin_can_view_zone_activity_logs`
+- `tests/Feature/ZoneManagement/ZonePermanentDeleteTest.php`
+  - `test_admin_can_permanently_delete_zone`
+  - `test_zone_permanent_delete_with_invalid_id`
+- `tests/Feature/ZoneManagement/ZoneRestoreTest.php`
+  - `test_super_admin_can_restore_soft_deleted_zone`
+  - `test_zone_restore_with_invalid_id`
+- `tests/Feature/ZoneManagement/ZoneStatusTest.php`
+  - `test_admin_can_toggle_zone_status_to_inactive`
+- `tests/Feature/ZoneManagement/ZoneStoreTest.php`
+  - `test_admin_can_create_zone_with_valid_data`
+- `tests/Feature/ZoneManagement/ZoneTrashedTest.php`
+  - `test_super_admin_can_view_trashed_zones`
+- `tests/Feature/ZoneManagement/ZoneUpdateTest.php`
+  - `test_admin_can_update_zone_with_valid_data`
+
+## Unit Tests By Module/Feature
+
+### AdminModule (6 files, 17 test cases)
+
+- `tests/Unit/AdminModule/Entities/AdminEntityTest.php`
+  - `test_activity_log_relations_and_casts`
+  - `test_admin_notification_casts`
+- `tests/Unit/AdminModule/Entities/AdminNotificationModelTest.php`
+  - `test_scope_of_not_seen_filters_correctly`
+  - `test_admin_notification_relationships`
+- `tests/Unit/AdminModule/Repository/AdminRepositoryTest.php`
+  - `test_admin_notification_repo_constructs`
+  - `test_activity_log_repo_constructs`
+- `tests/Unit/AdminModule/Resources/AdminModuleViewsTest.php`
+  - `test_activity_log_view_renders`
+  - `test_dashboard_view_renders`
+  - `test_profile_settings_view_renders`
+  - `test_log_print_view_renders`
+  - `test_layout_and_global_partials_render`
+  - `test_notifications_partial_renders`
+  - `test_dashboard_partials_render`
+- `tests/Unit/AdminModule/Service/ActivityLogServiceTest.php`
+  - `test_log_builds_criteria_with_logable_type_only`
+  - `test_log_builds_criteria_with_user_type_and_logable_id`
+- `tests/Unit/AdminModule/Service/AdminNotificationServiceTest.php`
+  - `test_service_update_with_zero_id_updates_all`
+  - `test_service_update_with_specific_id`
+
+### App (6 files, 60 test cases)
+
+- `tests/Unit/App/Console/Commands/CancelPendingTripsTest.php`
+  - `test_command_runs_successfully_without_pending_trips`
+  - `test_command_runs_successfully_with_pending_trips`
+  - `test_command_runs_successfully_with_pending_trips_and_bidding`
+  - `test_command_runs_successfully_with_accepted_trips`
+- `tests/Unit/App/Console/KernelTest.php`
+  - `test_trip_request_cancel_command_is_scheduled_every_minute`
+  - `test_trip_request_cancel_command_can_run`
+  - `test_trip_request_cancel_command_has_correct_signature`
+  - `test_pusher_clear_logs_command_is_scheduled_hourly`
+  - `test_expired_review_trip_requests_command_is_scheduled_daily`
+  - `test_all_expected_commands_are_scheduled`
+  - `test_commands_directory_is_loaded`
+  - `test_delete_old_pusher_logs_command_is_registered`
+  - `test_schedule_list_command_works`
+  - `test_console_routes_are_loaded`
+- `tests/Unit/App/ConstantsFilesTest.php`
+  - `test_business_setting_type_constants_are_defined`
+  - `test_gateways_constant_file_constants_are_defined`
+  - `test_gateways_responses_constants_are_defined`
+- `tests/Unit/App/Jobs/PushNotificationJobsTest.php`
+  - `test_send_push_notification_job_with_notify_list`
+  - `test_send_push_notification_job_with_inline_users`
+  - `test_send_push_notification_for_all_user_job`
+  - `test_send_single_push_notification_job_with_string_token`
+  - `test_send_single_push_notification_job_with_multiple_tokens`
+  - `test_send_push_notification_test_job`
+- `tests/Unit/App/LandingPage/LandingPageControllerTest.php`
+  - `test_landing_page_controller_returns_index_view`
+  - `test_langdingpage_controller_aboutUs`
+  - `test_langdingpage_controller_privacy`
+  - `test_langdingpage_controller_terms`
+- `tests/Unit/App/Lib/HelpersTest.php`
+  - `test_translate_existing_key`
+  - `test_default_lang_prefers_session`
+  - `test_default_lang_from_business_config`
+  - `test_remove_special_characters`
+  - `test_file_uploader_and_remover`
+  - `test_pagination_limit`
+  - `test_business_config`
+  - `test_response_formatter`
+  - `test_error_processor`
+  - `test_auto_translator`
+  - `test_get_language_code`
+  - `test_export_data_all_branches`
+  - `test_log_viewer_renders`
+  - `test_log_viewer_export`
+  - `test_get_cache`
+  - `test_get_session`
+  - `test_haversine_distance`
+  - `test_get_date_range`
+  - `test_config_settings`
+  - `test_language_load`
+  - `test_currency_helpers`
+  - `test_get_notification`
+  - `test_get_main_domain`
+  - `test_get_routes`
+  - `test_on_error_image`
+  - `test_check_pusher_connection`
+  - `test_spell_out_number`
+  - `test_abbreviate_number`
+  - `test_remove_invalid_characters`
+  - `test_check_maintenance_mode`
+  - `test_check_symbolic_link_image`
+  - `test_file_uploader_by_gcp`
+  - `test_get_distance_and_duration`
+
+### AuthManagement (3 files, 20 test cases)
+
+- `tests/Unit/AuthManagement/Http/Controllers/ApiNewAuthControllerTest.php`
+  - `test_login_returns_403_when_user_not_found`
+  - `test_login_returns_too_many_attempt_when_temporarily_blocked`
+  - `test_login_returns_202_when_verification_required_and_phone_not_verified`
+  - `test_login_returns_200_when_successfully_authenticated`
+  - `test_delete_returns_403_for_driver_with_ongoing_trip_or_due_balance`
+  - `test_delete_success_revokes_token_and_marks_deleted_at`
+  - `test_send_otp_returns_403_on_validation_failure`
+  - `test_send_otp_returns_403_when_user_not_found`
+  - `test_send_otp_returns_too_many_attempt_when_resend_time_not_elapsed`
+  - `test_send_otp_deletes_old_record_and_sends_new_otp`
+  - `test_otp_login_sends_otp_when_verification_enabled`
+  - `test_forget_password_returns_403_on_validation_failure`
+  - `test_forget_password_returns_403_when_user_not_found`
+  - `test_forget_password_sends_otp_and_returns_200`
+- `tests/Unit/AuthManagement/Http/Requests/AuthRequestsTest.php`
+  - `test_auth_api_request_rules_and_authorize`
+  - `test_user_register_api_request_rules_and_authorize`
+  - `test_change_password_request_rules_and_authorize`
+- `tests/Unit/AuthManagement/Service/AuthServiceTest.php`
+  - `test_check_client_route_for_customer_prefix`
+  - `test_check_client_route_for_driver_prefix`
+  - `test_update_login_user_delegates_to_repository`
+
+### BusinessManagement (6 files, 50 test cases)
+
+- `tests/Unit/BusinessManagement/Lib/SmsGateWayTest.php`
+  - `test_build_payload_with_default_template`
+- `tests/Unit/BusinessManagement/Repository/BusinessRepositoriesTest.php`
+  - `test_business_setting_repository_constructs`
+  - `test_setting_repository_constructs`
+  - `test_social_link_repository_constructs`
+  - `test_cancellation_reason_repository_constructs`
+  - `test_notification_setting_repository_constructs`
+  - `test_firebase_push_notification_repository_constructs`
+- `tests/Unit/BusinessManagement/Repository/BusinessSettingRepositoryTest.php`
+  - `test_get_by_settings_type_returns_expected_records`
+  - `test_find_one_by_returns_single_record`
+  - `test_create_inserts_new_business_setting`
+  - `test_update_changes_existing_business_setting`
+- `tests/Unit/BusinessManagement/Service/BusinessSettingServiceTest.php`
+  - `test_store_business_info_runs_create_flow`
+  - `test_update_setting_runs_create_and_cache_flow`
+  - `test_maintenance_create_when_missing`
+  - `test_advance_maintenance_updates_existing_records`
+  - `test_store_driver_setting_creates_records`
+  - `test_store_customer_setting_creates_records`
+  - `test_store_trip_fare_setting_creates_records`
+  - `test_store_business_page_updates_record`
+  - `test_store_landing_page_intro_section`
+  - `test_store_landing_page_our_solutions_section`
+  - `test_store_landing_page_our_solutions_data_create`
+  - `test_status_change_our_solutions_updates_status`
+  - `test_delete_our_solutions_deletes_record`
+  - `test_store_landing_page_business_statistics_create`
+  - `test_store_landing_page_earn_money_updates`
+  - `test_store_landing_page_testimonial_create`
+  - `test_status_change_testimonial_updates_status`
+  - `test_store_landing_page_cta_create`
+  - `test_store_email_config_create`
+  - `test_store_google_map_api_create`
+  - `test_store_recaptcha_create`
+- `tests/Unit/BusinessManagement/Service/BusinessSimpleServicesTest.php`
+  - `test_cancellation_reason_service_constructs`
+  - `test_social_link_service_constructs`
+  - `test_firebase_push_notification_service_constructs`
+  - `test_notification_setting_service_update_push_type`
+  - `test_notification_setting_service_update_email_type`
+  - `test_setting_service_store_or_update_payment_setting_create`
+  - `test_setting_service_store_or_update_sms_setting_update`
+- `tests/Unit/BusinessManagement/Service/LanguageSettingServiceTest.php`
+  - `test_service_constructs`
+  - `test_store_language_creates_language_file_and_updates_setting`
+  - `test_update_language_updates_direction_for_selected_code`
+  - `test_delete_language_updates_setting_and_deletes_directory`
+  - `test_change_language_status_toggles_target_language`
+  - `test_change_language_default_status_sets_session_and_defaults`
+  - `test_translate_returns_paginated_and_filtered_data`
+  - `test_store_translate_updates_language_file_key`
+  - `test_auto_translate_returns_translated_value_and_updates_file`
+  - `test_auto_translate_all_returns_status_two_when_queue_initialized`
+  - `test_auto_translate_all_returns_status_one_when_translating_existing_queue`
+
+### ChattingManagement (2 files, 9 test cases)
+
+- `tests/Unit/ChattingManagement/Entities/ChattingEntitiesTest.php`
+  - `test_channel_conversation_fillable_and_casts`
+  - `test_channel_conversation_relations`
+  - `test_channel_list_fillable_traits_and_relations`
+  - `test_channel_user_fillable_casts_traits_and_relation`
+  - `test_conversation_file_fillable`
+- `tests/Unit/ChattingManagement/Repository/ChattingRepositoriesTest.php`
+  - `test_channel_conversation_repository_constructs`
+  - `test_channel_list_repository_constructs`
+  - `test_channel_user_repository_constructs`
+  - `test_conversation_file_repository_constructs`
+
+### FareManagement (3 files, 9 test cases)
+
+- `tests/Unit/FareManagement/Entities/FareEntityTest.php`
+  - `test_trip_fare_relations`
+  - `test_parcel_fare_relations`
+  - `test_parcel_fare_weight_relations`
+  - `test_zone_default_fare_relations`
+- `tests/Unit/FareManagement/Repository/FareRepositoryTest.php`
+  - `test_trip_fare_repo_constructs`
+  - `test_parcel_fare_repo_constructs`
+  - `test_parcel_fare_weight_repo_constructs`
+  - `test_zone_default_fare_repo_constructs`
+- `tests/Unit/FareManagement/Service/ParcelFareServiceTest.php`
+  - `test_create_creates_new_parcel_fare`
+
+### Gateways (23 files, 83 test cases)
+
+- `tests/Unit/Gateways/Entities/GatewayEntityTest.php`
+  - `test_payment_request_fillable_attributes_exist`
+  - `test_setting_casts_are_applied`
+  - `test_setting_scope_settings_type_adds_where_clause`
+- `tests/Unit/Gateways/Http/Controllers/BkashPaymentControllerTest.php`
+  - `test_make_tokenize_payment_validation_error`
+  - `test_make_tokenize_payment_not_found_returns_200`
+  - `test_callback_success_returns_json`
+  - `test_get_token_returns_array`
+- `tests/Unit/Gateways/Http/Controllers/FlutterwaveV3ControllerTest.php`
+  - `test_initialize_validation_error`
+  - `test_initialize_not_found_returns_200`
+  - `test_callback_fail_returns_json`
+- `tests/Unit/Gateways/Http/Controllers/GatewayControllerUtilityTest.php`
+  - `test_paytm_encrypt_and_decrypt_round_trip`
+  - `test_paytm_generate_salt_and_check_string`
+  - `test_paytm_get_array_to_string_helpers`
+  - `test_paytm_checksum_verification`
+  - `test_sslcommerz_hash_verify_returns_true_when_signature_matches`
+  - `test_sslcommerz_hash_verify_returns_false_when_signature_mismatches`
+- `tests/Unit/Gateways/Http/Controllers/LiqPayControllerTest.php`
+  - `test_payment_not_found`
+  - `test_callback_success_returns_json`
+  - `test_callback_fail_returns_json`
+- `tests/Unit/Gateways/Http/Controllers/MercadoPagoControllerTest.php`
+  - `test_index_validation_error`
+  - `test_index_not_found_returns_200`
+  - `test_make_payment_fail_returns_json`
+- `tests/Unit/Gateways/Http/Controllers/PaymentConfigControllerTest.php`
+  - `test_payment_config_get_returns_response`
+  - `test_payment_config_get`
+- `tests/Unit/Gateways/Http/Controllers/PaymentRecordControllerTest.php`
+  - `test_payment_config_set_validation_error`
+- `tests/Unit/Gateways/Http/Controllers/PaymobControllerTest.php`
+  - `test_credit_validation_error`
+  - `test_credit_not_found_returns_200`
+  - `test_get_token_create_order_and_payment_token`
+  - `test_callback_success_returns_200`
+- `tests/Unit/Gateways/Http/Controllers/PaypalPaymentControllerTest.php`
+  - `test_payment_validation_error`
+  - `test_payment_not_found`
+  - `test_cancel_returns_response`
+  - `test_success_fail_path`
+- `tests/Unit/Gateways/Http/Controllers/PaystackControllerTest.php`
+  - `test_index_validation_error`
+  - `test_index_not_found`
+  - `test_redirect_to_gateway_returns_redirect_response`
+  - `test_handle_gateway_callback_fail_returns_json`
+- `tests/Unit/Gateways/Http/Controllers/PaytabsControllerTest.php`
+  - `test_payment_validation_error`
+  - `test_payment_not_found_returns_200`
+  - `test_callback_missing_tranref_returns_200`
+- `tests/Unit/Gateways/Http/Controllers/PaytmControllerTest.php`
+  - `test_generate_salt`
+  - `test_encrypt_decrypt_roundtrip`
+  - `test_payment_validation_error`
+  - `test_payment_not_found_returns_200`
+- `tests/Unit/Gateways/Http/Controllers/PvitControllerTest.php`
+  - `test_payment_validation_error`
+  - `test_payment_not_found_returns_200`
+  - `test_callback_success_with_status_returns_json`
+  - `test_callback_fail_with_status_returns_json`
+- `tests/Unit/Gateways/Http/Controllers/RazorPayControllerTest.php`
+  - `test_index_validation_error`
+  - `test_payment_without_id_returns_fail_response`
+- `tests/Unit/Gateways/Http/Controllers/SenangPayControllerTest.php`
+  - `test_index_validation_error`
+  - `test_index_not_found_returns_200`
+  - `test_return_senang_pay_fail_returns_json`
+- `tests/Unit/Gateways/Http/Controllers/SslCommerzPaymentControllerTest.php`
+  - `test_index_validation_error`
+  - `test_index_not_found_returns_200`
+  - `test_failed_returns_json`
+  - `test_canceled_returns_json`
+- `tests/Unit/Gateways/Http/Controllers/StripePaymentControllerTest.php`
+  - `test_index_validation_error`
+  - `test_index_not_found_returns_200`
+  - `test_payment_process_3d_not_found_returns_204`
+  - `test_success_fail_path_returns_json`
+- `tests/Unit/Gateways/Library/GatewayLibraryTest.php`
+  - `test_payer_information_and_getters`
+  - `test_receiver_information_and_getters`
+  - `test_payment_getters_with_explicit_values`
+  - `test_payment_getters_with_defaults`
+  - `test_gateway_response_constants_are_defined`
+  - `test_gateway_constants_include_common_values`
+- `tests/Unit/Gateways/Traits/HasUuidTraitTest.php`
+  - `test_has_uuid_sets_key_type_and_incrementing`
+  - `test_has_uuid_sets_id_on_create`
+- `tests/Unit/Gateways/Traits/PaymentTraitTest.php`
+  - `test_generate_link_throws_on_zero_amount`
+  - `test_generate_link_throws_on_invalid_currency`
+  - `test_generate_link_throws_on_invalid_gateway`
+  - `test_generate_link_throws_on_invalid_additional_data`
+  - `test_generate_link_creates_payment_and_returns_url`
+- `tests/Unit/Gateways/Traits/ProcessorTraitTest.php`
+  - `test_response_formatter_adds_content_and_errors`
+  - `test_error_processor_formats_messages`
+  - `test_translate_returns_existing_key`
+  - `test_payment_config_returns_null_when_missing`
+  - `test_file_uploader_saves_file`
+  - `test_payment_response_redirects_to_external_link`
+- `tests/Unit/Gateways/Traits/SmsGatewayTraitTest.php`
+  - `test_send_uses_twilio_when_enabled`
+  - `test_send_uses_next_enabled_gateway`
+  - `test_send_returns_not_found_when_none_enabled`
+
+### ParcelManagement (15 files, 98 test cases)
+
+- `tests/Unit/ParcelManagement/Entities/ParcelEntitiesTest.php`
+  - `test_parcel_category_fillable_attributes`
+  - `test_parcel_category_casts_is_active_to_boolean`
+  - `test_parcel_category_relations`
+  - `test_parcel_category_updated_creates_activity_log`
+  - `test_parcel_category_deleted_creates_activity_log`
+  - `test_parcel_information_fillable_attributes`
+  - `test_parcel_information_casts_weight_to_double`
+  - `test_parcel_information_relations`
+  - `test_parcel_user_information_fillable_attributes`
+  - `test_parcel_user_information_relations`
+  - `test_parcel_weight_fillable_attributes`
+  - `test_parcel_weight_casts_fields`
+  - `test_parcel_weight_relations`
+  - `test_parcel_weight_updated_creates_activity_log`
+  - `test_parcel_weight_deleted_creates_activity_log`
+- `tests/Unit/ParcelManagement/Http/Controllers/Api/Customer/CustomerParcelCategoryControllerTest.php`
+  - `test_category_fare_list_validation_error`
+  - `test_category_fare_list_missing_zone_returns_200`
+  - `test_category_fare_list_success_returns_200`
+- `tests/Unit/ParcelManagement/Http/Controllers/Api/Customer/CustomerParcelControllerTest.php`
+  - `test_vehicle_list_returns_array`
+  - `test_order_details_returns_json`
+  - `test_order_list_validation_error`
+  - `test_order_list_success_returns_200`
+  - `test_status_update_validation_error`
+  - `test_status_update_success_returns_200`
+  - `test_track_driver_validation_error`
+  - `test_track_driver_trip_not_found_returns_403`
+  - `test_track_driver_success_returns_200`
+  - `test_suggested_vehicle_category_validation_error`
+  - `test_suggested_vehicle_category_success_returns_200`
+- `tests/Unit/ParcelManagement/Http/Controllers/Api/New/NewParcelCategoryControllerTest.php`
+  - `test_category_fare_list_missing_zone_returns_200`
+  - `test_category_fare_list_success_returns_200`
+- `tests/Unit/ParcelManagement/Http/Controllers/Api/New/NewParcelControllerTest.php`
+  - `test_vehicle_list_missing_zone_returns_200`
+  - `test_vehicle_list_missing_weight_returns_403`
+  - `test_vehicle_list_no_models_returns_403`
+  - `test_vehicle_list_success_returns_200`
+- `tests/Unit/ParcelManagement/Http/Controllers/Web/WebParcelCategoryControllerTest.php`
+  - `test_index_returns_view`
+  - `test_store_creates_and_redirects_back`
+  - `test_edit_returns_view`
+  - `test_update_redirects_to_index`
+  - `test_destroy_redirects_to_index`
+  - `test_status_returns_json`
+  - `test_download_returns_view`
+  - `test_log_returns_view`
+  - `test_trashed_returns_view`
+  - `test_restore_redirects_to_index`
+  - `test_permanent_delete_redirects_back`
+- `tests/Unit/ParcelManagement/Http/Controllers/Web/WebParcelWeightControllerTest.php`
+  - `test_index_returns_view`
+  - `test_store_with_overlap_redirects_back`
+  - `test_store_success_creates_and_redirects_back`
+  - `test_edit_returns_view`
+  - `test_update_with_overlap_redirects_back`
+  - `test_update_success_redirects_to_index`
+  - `test_destroy_redirects_to_index`
+  - `test_status_returns_json`
+  - `test_download_returns_view`
+  - `test_log_returns_view`
+  - `test_trashed_returns_view`
+  - `test_restore_redirects_to_index`
+  - `test_permanent_delete_redirects_back`
+- `tests/Unit/ParcelManagement/Http/Requests/ParcelCategoryStoreOrUpdateRequestTest.php`
+  - `test_authorize_requires_authentication`
+  - `test_rules_require_icon_on_create`
+  - `test_rules_allow_missing_icon_on_update`
+- `tests/Unit/ParcelManagement/Http/Requests/ParcelWeightStoreOrUpdateRequestTest.php`
+  - `test_authorize_requires_authentication`
+  - `test_rules_require_min_and_max_on_create`
+  - `test_rules_allow_missing_min_max_on_update`
+- `tests/Unit/ParcelManagement/Repository/ParcelCategoryRepositoryTest.php`
+  - `test_get_filters_by_search_and_status_returns_paginator`
+  - `test_get_by_returns_model`
+  - `test_store_creates_category_and_uploads_image`
+  - `test_update_status_updates_is_active`
+  - `test_update_updates_fields_and_image`
+  - `test_destroy_soft_deletes_category`
+  - `test_get_categorized_parcels_returns_only_with_status_column`
+  - `test_download_returns_models_with_total_delivered`
+  - `test_trashed_returns_soft_deleted_records`
+  - `test_restore_restores_soft_deleted_record`
+  - `test_permanent_delete_removes_record`
+- `tests/Unit/ParcelManagement/Repository/ParcelWeightRepositoryTest.php`
+  - `test_get_filters_by_search_and_status_returns_paginator`
+  - `test_get_by_returns_model`
+  - `test_store_creates_weight`
+  - `test_update_status_updates_is_active`
+  - `test_update_updates_fields_when_no_overlap`
+  - `test_update_throws_on_overlapping_weight`
+  - `test_destroy_soft_deletes_weight`
+  - `test_download_returns_matching_records`
+  - `test_trashed_returns_soft_deleted_records`
+  - `test_restore_restores_soft_deleted_record`
+  - `test_permanent_delete_removes_record`
+- `tests/Unit/ParcelManagement/Service/ParcelCategoryServiceTest.php`
+  - `test_create_maps_fields_and_calls_repo_create`
+  - `test_update_without_icon_does_not_include_image`
+  - `test_update_with_icon_includes_image`
+  - `test_export_maps_rows`
+- `tests/Unit/ParcelManagement/Service/ParcelInformationServiceTest.php`
+  - `test_service_can_be_instantiated`
+- `tests/Unit/ParcelManagement/Service/ParcelUserInformationServiceTest.php`
+  - `test_service_can_be_instantiated`
+- `tests/Unit/ParcelManagement/Service/ParcelWeightServiceTest.php`
+  - `test_index_with_status_and_search_calls_repo_get_by`
+  - `test_create_maps_fields_and_calls_repo_create`
+  - `test_update_maps_fields_and_calls_repo_update`
+  - `test_export_maps_rows`
+  - `test_trashed_data_calls_repo_with_only_trashed`
+
+### PromotionManagement (16 files, 114 test cases)
+
+- `tests/Unit/PromotionManagement/Entities/AppliedCouponEntityTest.php`
+  - `test_fillable_attributes`
+  - `test_relations_are_not_null`
+- `tests/Unit/PromotionManagement/Entities/BannerSetupEntityTest.php`
+  - `test_fillable_attributes`
+  - `test_casts_is_active_to_boolean`
+  - `test_casts_total_redirection_to_float`
+  - `test_logs_relation_is_not_null`
+  - `test_scope_of_status`
+  - `test_updated_creates_activity_log`
+  - `test_deleted_creates_activity_log`
+  - `test_factory_creates_record`
+- `tests/Unit/PromotionManagement/Entities/CouponPivotEntitiesTest.php`
+  - `test_coupon_setup_vehicle_category_fillable`
+  - `test_customer_coupon_setup_fillable_and_casts`
+  - `test_customer_coupon_setup_relations`
+  - `test_customer_level_coupon_setup_fillable`
+  - `test_customer_level_coupon_setup_relations`
+  - `test_vehicle_category_coupon_setup_fillable`
+  - `test_vehicle_category_coupon_setup_relations`
+  - `test_zone_coupon_setup_fillable`
+  - `test_zone_coupon_setup_relations`
+- `tests/Unit/PromotionManagement/Entities/CouponSetupEntityTest.php`
+  - `test_fillable_attributes`
+  - `test_casts_category_coupon_type_to_array`
+  - `test_casts_limit_to_integer`
+  - `test_relations_are_not_null`
+  - `test_zone_coupon_accessor_returns_all_when_type_is_all`
+  - `test_customer_level_coupon_accessor_returns_all_when_type_is_all`
+  - `test_customer_coupon_accessor_returns_all_when_type_is_all`
+  - `test_category_coupon_accessor_returns_all`
+  - `test_category_coupon_accessor_returns_parcel_only`
+  - `test_category_coupon_accessor_returns_empty_for_unknown_type`
+  - `test_updated_creates_activity_log`
+  - `test_deleted_creates_activity_log`
+  - `test_factory_creates_record`
+- `tests/Unit/PromotionManagement/Entities/DiscountPivotEntitiesTest.php`
+  - `test_customer_discount_setup_fillable_and_casts`
+  - `test_customer_discount_setup_relations`
+  - `test_customer_level_discount_setup_fillable`
+  - `test_customer_level_discount_setup_relations`
+  - `test_vehicle_category_discount_setup_fillable`
+  - `test_vehicle_category_discount_setup_relations`
+  - `test_zone_discount_setup_fillable`
+  - `test_zone_discount_setup_relations`
+- `tests/Unit/PromotionManagement/Entities/DiscountSetupEntityTest.php`
+  - `test_fillable_attributes`
+  - `test_casts_module_discount_type_to_array`
+  - `test_casts_is_active_to_boolean`
+  - `test_casts_limit_per_user_to_integer`
+  - `test_relations_are_not_null`
+  - `test_zone_discount_accessor_returns_all`
+  - `test_customer_level_discount_accessor_returns_all`
+  - `test_customer_discount_accessor_returns_all`
+  - `test_module_discount_accessor_returns_all`
+  - `test_module_discount_accessor_returns_parcel_only`
+  - `test_module_discount_accessor_returns_empty_for_unknown`
+  - `test_updated_creates_activity_log`
+  - `test_deleted_creates_activity_log`
+  - `test_factory_creates_record`
+- `tests/Unit/PromotionManagement/Entities/PromotionEntityTest.php`
+  - `test_banner_setup_relations_and_casts`
+  - `test_coupon_setup_relations_and_casts`
+  - `test_discount_setup_relations_and_casts`
+- `tests/Unit/PromotionManagement/Repository/BannerRepositoryTest.php`
+  - `test_banner_get_filters_by_search_and_returns_paginator`
+  - `test_banner_get_by_returns_model`
+  - `test_banner_store_creates_banner_and_uploads_image`
+  - `test_banner_update_status_updates_is_active`
+  - `test_update_updates_fields_and_image`
+  - `test_banner_destroy_soft_deletes_banner`
+  - `test_banner_trashed_returns_soft_deleted_records`
+  - `test_restore_restores_soft_deleted_banner`
+  - `test_permanent_delete_removes_record`
+- `tests/Unit/PromotionManagement/Repository/CouponRepositoryTest.php`
+  - `test_get_filters_by_search_and_returns_paginator`
+  - `test_coupon_get_by_returns_model`
+  - `test_coupon_store_creates_coupon_and_attaches_categories`
+  - `test_coupon_update_updates_fields`
+  - `test_update_status_updates_is_active`
+  - `test_coupon_destroy_soft_deletes_coupon`
+  - `test_download_returns_calculated_fields`
+  - `test_get_analytics_for_this_week_returns_expected_data`
+  - `test_get_card_values_this_week_returns_expected_values`
+  - `test_get_applied_coupon_returns_matching_coupon`
+  - `test_remove_coupon_usage_decrements_usage`
+  - `test_trashed_returns_soft_deleted_coupons`
+  - `test_restore_restores_soft_deleted_coupon`
+  - `test_permanent_delete_removes_coupon`
+  - `test_user_coupon_list_returns_paginated_coupons`
+- `tests/Unit/PromotionManagement/Repository/PromotionRepositoryTest.php`
+  - `test_banner_repo_constructs`
+  - `test_coupon_repo_constructs`
+  - `test_discount_repo_constructs`
+- `tests/Unit/PromotionManagement/Service/AppliedCouponServiceTest.php`
+  - `test_service_can_be_instantiated`
+  - `test_find_one_delegates_to_repo`
+- `tests/Unit/PromotionManagement/Service/BannerSetupServiceTest.php`
+  - `test_create_maps_fields`
+  - `test_update_without_new_image`
+  - `test_list_delegates_to_repo`
+- `tests/Unit/PromotionManagement/Service/CouponSetupServiceTest.php`
+  - `test_create_coupon_with_all_types`
+  - `test_create_coupon_first_trip_sets_min_trip_amount_to_zero`
+  - `test_create_coupon_with_parcel_only_category`
+  - `test_get_card_values_returns_expected_keys`
+  - `test_get_user_coupon_list_delegates_to_repo`
+  - `test_get_applied_coupon_delegates_to_repo`
+- `tests/Unit/PromotionManagement/Service/CouponSetupVehicleCategoryServiceTest.php`
+  - `test_create_calls_repo_create`
+  - `test_service_can_be_instantiated`
+- `tests/Unit/PromotionManagement/Service/DiscountSetupServiceTest.php`
+  - `test_create_with_all_types`
+  - `test_create_with_parcel_only_module_type`
+  - `test_create_null_max_discount_amount_defaults_to_zero`
+  - `test_index_with_active_status_filters_correctly`
+  - `test_index_with_all_status_does_not_filter`
+  - `test_index_with_search_passes_search_criteria`
+  - `test_trashed_data_delegates_to_repo`
+  - `test_get_user_discount_list_delegates_to_repo`
+  - `test_get_user_trip_applicable_discount_list_delegates_to_repo`
+- `tests/Unit/PromotionManagement/Service/SimpleDiscountServicesTest.php`
+  - `test_customer_discount_setup_service_instantiation`
+  - `test_customer_discount_setup_find_one_delegates`
+  - `test_customer_level_discount_setup_service_instantiation`
+  - `test_customer_level_discount_setup_find_one_delegates`
+  - `test_vehicle_category_discount_setup_service_instantiation`
+  - `test_vehicle_category_discount_setup_find_one_delegates`
+  - `test_zone_discount_setup_service_instantiation`
+  - `test_zone_discount_setup_find_one_delegates`
+
+### ReviewModule (4 files, 8 test cases)
+
+- `tests/Unit/ReviewModule/Entities/ReviewEntityTest.php`
+  - `test_fillable_and_casts`
+  - `test_relations`
+- `tests/Unit/ReviewModule/Http/Requests/ReviewRequestTest.php`
+  - `test_rules_and_authorize`
+- `tests/Unit/ReviewModule/Repository/ReviewRepositoryTest.php`
+  - `test_review_repository_constructs`
+- `tests/Unit/ReviewModule/Service/ReviewServiceTest.php`
+  - `test_index_transforms_status_and_search_criteria`
+  - `test_export_maps_driver_review_shape`
+  - `test_api_review_store_merges_fields_and_calls_repository`
+  - `test_get_with_avg_delegates_to_repository`
+
+### TransactionManagement (4 files, 31 test cases)
+
+- `tests/Unit/TransactionManagement/Entities/TransactionModelTest.php`
+  - `test_transaction_has_fillable_attributes`
+  - `test_transaction_casts_debit_to_float`
+  - `test_transaction_casts_credit_to_float`
+  - `test_transaction_casts_balance_to_float`
+  - `test_transaction_scope_transaction_type`
+  - `test_transaction_scope_account_type`
+  - `test_transaction_has_uuid_trait`
+  - `test_transaction_belongs_to_user`
+  - `test_transaction_belongs_to_user_account`
+  - `test_transaction_belongs_to_trip`
+- `tests/Unit/TransactionManagement/Repository/TransactionRepositoryTest.php`
+  - `test_repository_can_create_transaction`
+  - `test_repository_can_find_transaction_by_id`
+  - `test_repository_can_get_by_criteria`
+  - `test_repository_can_update_transaction`
+  - `test_repository_can_delete_transaction`
+- `tests/Unit/TransactionManagement/Service/TransactionServiceTest.php`
+  - `test_customer_wallet_transaction_returns_all_time_data`
+- `tests/Unit/TransactionManagement/Traits/TransactionTraitTest.php`
+  - `test_digital_payment_transaction_with_coupon_and_discount`
+  - `test_cash_transaction_with_coupon_and_discount`
+  - `test_wallet_transaction_with_coupon_and_discount`
+  - `test_customer_loyalty_points_transaction_updates_wallet_and_returns_model`
+  - `test_driver_loyalty_points_transaction_updates_receivable_and_returns_model`
+  - `test_withdraw_request_with_adjust_transaction_updates_driver_and_admin_accounts`
+  - `test_withdraw_request_without_adjust_transaction_updates_driver_account`
+  - `test_withdraw_request_reverse_transaction_denied_branch`
+  - `test_withdraw_request_reverse_transaction_settled_branch`
+  - `test_withdraw_request_cancel_transaction_updates_pending_and_receivable`
+  - `test_withdraw_request_accept_transaction_updates_driver_and_admin`
+  - `test_customer_level_reward_transaction_updates_wallet`
+  - `test_driver_level_reward_transaction_updates_receivable`
+  - `test_collect_cash_without_adjust_transaction_updates_balances_and_sends_notification`
+  - `test_collect_cash_with_adjust_transaction_updates_balances_and_sends_notification`
+
+### TripManagement (15 files, 88 test cases)
+
+- `tests/Unit/TripManagement/CoordinatesReconcilerTraitTest.php`
+  - `testReconcileWithMatchingCoordinates`
+  - `testReconcileWithDifferingPickupCoordinates`
+  - `testReconcileWithDifferingDestinationCoordinates`
+  - `testReconcileWithDifferingBothCoordinates`
+- `tests/Unit/TripManagement/Entities/FareBiddingEntityTest.php`
+  - `test_scope_of_is_not_ignored`
+  - `test_deleted_creates_log`
+  - `test_factory_creates_record`
+  - `test_casts_are_applied`
+- `tests/Unit/TripManagement/Entities/FareBiddingLogEntityTest.php`
+  - `test_factory_creates_record`
+  - `test_casts_are_applied`
+- `tests/Unit/TripManagement/Entities/RecentAddressEntityTest.php`
+  - `test_recent_addresses_factory_creates_record`
+  - `test_relationships`
+- `tests/Unit/TripManagement/Entities/RejectedDriverRequestEntityTest.php`
+  - `test_factory_creates_record`
+  - `test_relationships`
+- `tests/Unit/TripManagement/Entities/TempTripNotificationEntityTest.php`
+  - `test_temp_trip_notification_factory_creates_record`
+  - `test_temp_trip_notification_relationships`
+- `tests/Unit/TripManagement/Entities/TripRequestCoordinateEntityTest.php`
+  - `test_factory_creates_record`
+  - `test_casts_are_applied`
+  - `test_relationships`
+- `tests/Unit/TripManagement/Entities/TripRequestEntityTest.php`
+  - `test_map_screenshot_accessor`
+  - `test_scope_type`
+  - `test_creating_sets_ref_id`
+  - `test_updated_creates_activity_log_and_admin_notification_on_cancel`
+  - `test_updated_updates_driver_status_and_timetrack`
+  - `test_deleted_creates_activity_log`
+- `tests/Unit/TripManagement/Entities/TripRequestFeeEntityTest.php`
+  - `test_factory_creates_record`
+  - `test_casts_are_applied`
+  - `test_relationships`
+- `tests/Unit/TripManagement/Entities/TripRequestTimeEntityTest.php`
+  - `test_factory_creates_record`
+  - `test_casts_are_applied`
+- `tests/Unit/TripManagement/Entities/TripRouteEntityTest.php`
+  - `test_factory_creates_record`
+  - `test_relationships`
+- `tests/Unit/TripManagement/Entities/TripStatusEntityTest.php`
+  - `test_factory_creates_record`
+  - `test_relationships`
+  - `test_table_name`
+- `tests/Unit/TripManagement/Http/Controllers/ApiNewCustomerTripRequestControllerTest.php`
+  - `test_request_action_returns_update_when_trip_already_accepted_by_same_driver`
+  - `test_request_action_returns_403_when_driver_not_available_for_bid`
+  - `test_request_action_returns_403_when_trip_not_found`
+  - `test_request_action_returns_403_when_driver_has_no_vehicle`
+  - `test_request_action_rejected_returns_200`
+  - `test_ride_status_update_returns_403_when_trip_not_found`
+  - `test_ride_status_update_returns_403_when_trip_cancelled`
+  - `test_ride_status_update_returns_403_when_trip_is_paused`
+- `tests/Unit/TripManagement/Http/Controllers/ApiNewDriverTripRequestControllerTest.php`
+  - `test_request_action_returns_403_when_driver_unavailable_or_offline`
+  - `test_request_action_returns_403_when_trip_cached_accepted_by_other_driver`
+  - `test_request_action_returns_200_when_trip_cached_accepted_by_same_driver`
+  - `test_request_action_returns_403_when_trip_not_found`
+  - `test_request_action_returns_403_when_trip_belongs_to_different_driver`
+  - `test_request_action_rejected_path_creates_rejected_record_and_returns_200`
+  - `test_request_action_accepted_returns_403_when_trip_already_cancelled`
+  - `test_ride_status_update_returns_403_when_trip_not_found`
+  - `test_ride_status_update_returns_403_when_driver_mismatch`
+  - `test_ride_status_update_returns_403_when_trip_paused`
+  - `test_ride_status_update_success_returns_200_with_service_payload`
+- `tests/Unit/TripManagement/Service/TripRequestServiceTest.php`
+  - `test_index_builds_criteria_and_search_payload`
+  - `test_get_analytics_this_week_returns_7_points`
+  - `test_coupon_rule_validate_expired_path_throws_type_error_due_to_invalid_return_type`
+  - `test_coupon_rule_validate_returns_area_not_valid_when_out_of_radius`
+  - `test_coupon_rule_validate_returns_vehicle_category_not_valid`
+  - `test_status_wise_total_trip_records_delegates_to_repository`
+  - `test_export_maps_trip_rows_to_expected_shape`
+  - `test_get_admin_zone_wise_statistics_returns_aggregated_data`
+  - `test_get_admin_zone_wise_earning_today_builds_12_slots`
+  - `test_get_date_zone_wise_earning_statistics_returns_expected_shape`
+  - `test_get_date_ride_type_wise_earning_statistics_returns_two_types`
+  - `test_get_date_zone_wise_expense_statistics_returns_expected_shape`
+  - `test_get_date_ride_type_wise_expense_statistics_returns_two_types`
+  - `test_get_leader_board_builds_expected_query_payload`
+  - `test_store_trip_creates_related_records_for_ride_request`
+  - `test_store_trip_creates_parcel_specific_records`
+  - `test_pending_parcel_list_delegates_to_repository`
+  - `test_update_relational_table_delegates_to_repository`
+  - `test_find_one_with_avg_delegates_to_repository`
+  - `test_get_with_avg_delegates_to_repository`
+  - `test_get_pending_rides_delegates_to_repository`
+  - `test_make_ride_request_returns_resource_when_no_driver_found`
+  - `test_find_nearest_driver_adds_vehicle_category_when_provided`
+  - `test_validate_discount_updates_trip_and_returns_resource`
+  - `test_handle_cancelled_trip_updates_driver_status_and_cleans_notifications`
+  - `test_handle_completed_trip_marks_driver_available`
+  - `test_handle_customer_ride_status_update_cancelled_branch`
+  - `test_remove_coupon_data_updates_coupon_and_trip`
+  - `test_get_customer_incomplete_ride_returns_null_when_not_found`
+  - `test_get_driver_incomplete_ride_returns_trip_when_valid`
+  - `test_handle_driver_status_update_for_completed_trip`
+  - `test_handle_request_action_push_notification_updates_entities`
+  - `test_get_trip_overview_returns_reviews_trips_and_income_stat`
+  - `test_get_popular_tips_delegates_to_repository`
+
+### UserManagement (21 files, 39 test cases)
+
+- `tests/Unit/UserManagement/Repository/AddressRepositoryTest.php`
+  - `test_update_and_destroy`
+- `tests/Unit/UserManagement/Repository/AppNotificationRepositoryTest.php`
+  - `test_update_and_destroy`
+- `tests/Unit/UserManagement/Repository/CustomerLevelRepositoryTest.php`
+  - `test_update_destroy_restore_and_permanent_delete`
+- `tests/Unit/UserManagement/Repository/CustomerRepositoryTest.php`
+  - `test_update_destroy_restore_permanent_delete_and_overview_count`
+- `tests/Unit/UserManagement/Repository/DriverDetailsRepositoryTest.php`
+  - `test_update_and_destroy_type_error_for_unimplemented_destroy`
+- `tests/Unit/UserManagement/Repository/DriverLevelRepositoryTest.php`
+  - `test_update_destroy_restore_and_permanent_delete`
+- `tests/Unit/UserManagement/Repository/DriverRepositoryTest.php`
+  - `test_update_destroy_restore_and_permanent_delete`
+- `tests/Unit/UserManagement/Repository/EmployeeRepositoryTest.php`
+  - `test_update_destroy_restore_and_permanent_delete`
+- `tests/Unit/UserManagement/Repository/EmployeeRoleRepositoryTest.php`
+  - `test_update_and_destroy`
+- `tests/Unit/UserManagement/Repository/LevelAccessRepositoryTest.php`
+  - `test_update_and_destroy_type_error_for_unimplemented_destroy`
+- `tests/Unit/UserManagement/Repository/LoyaltyPointsHistoryRepositoryTest.php`
+  - `test_update_throws_type_error`
+- `tests/Unit/UserManagement/Repository/ModuleAccessRepositoryTest.php`
+  - `test_unimplemented_methods_throw_type_error`
+- `tests/Unit/UserManagement/Repository/OtpVerificationRepositoryTest.php`
+  - `test_store_destroy_and_update_type_error`
+- `tests/Unit/UserManagement/Repository/TimeTrackRepositoryTest.php`
+  - `test_get_by_returns_latest_model`
+- `tests/Unit/UserManagement/Repository/UserAccountRepositoryTest.php`
+  - `test_update_and_destroy`
+- `tests/Unit/UserManagement/Repository/UserInterfaceRepositoriesTest.php`
+  - `test_withdrawal_method_repository_constructs`
+  - `test_withdraw_request_repository_constructs`
+  - `test_user_repository_constructs`
+  - `test_user_last_location_repository_constructs`
+  - `test_user_account_repository_constructs`
+  - `test_time_track_repository_constructs`
+  - `test_otp_verification_repository_constructs`
+  - `test_module_access_repository_constructs`
+  - `test_loyalty_points_history_repository_constructs`
+  - `test_level_access_repository_constructs`
+  - `test_employee_role_repository_constructs`
+  - `test_employee_repository_constructs`
+  - `test_driver_time_log_repository_constructs`
+  - `test_driver_repository_constructs`
+  - `test_driver_level_repository_constructs`
+  - `test_driver_details_repository_constructs`
+  - `test_customer_repository_constructs`
+  - `test_customer_level_repository_constructs`
+  - `test_app_notification_repository_constructs`
+- `tests/Unit/UserManagement/Repository/UserLastLocationRepositoryTest.php`
+  - `test_update_or_create`
+- `tests/Unit/UserManagement/Repository/UserManagementEloquentRepositoryBindingsTest.php`
+  - `test_user_management_repository_interfaces_are_bound_to_eloquent_implementations`
+- `tests/Unit/UserManagement/Repository/UserRepositoryTest.php`
+  - `test_get_by_returns_model`
+- `tests/Unit/UserManagement/Repository/WithdrawRequestRepositoryTest.php`
+  - `test_update_and_destroy`
+- `tests/Unit/UserManagement/Repository/WithdrawalMethodRepositoryTest.php`
+  - `test_update_destroy_and_ajax_statuses`
+
+### VehicleManagement (2 files, 8 test cases)
+
+- `tests/Unit/VehicleManagement/Entities/VehicleEntitiesTest.php`
+  - `test_vehicle_category_model_shape`
+  - `test_vehicle_brand_model_shape`
+  - `test_vehicle_model_model_shape`
+  - `test_vehicle_model_shape`
+- `tests/Unit/VehicleManagement/Repository/VehicleRepositoriesTest.php`
+  - `test_vehicle_category_repository_constructs`
+  - `test_vehicle_brand_repository_constructs`
+  - `test_vehicle_model_repository_constructs`
+  - `test_vehicle_repository_constructs`
+
+### ZoneManagement (1 files, 5 test cases)
+
+- `tests/Unit/ZoneManagement/ZoneModelTest.php`
+  - `test_zone_has_fillable_attributes`
+  - `test_zone_casts_is_active_to_boolean`
+  - `test_zone_casts_coordinates_to_polygon`
+  - `test_zone_has_soft_deletes_trait`
+  - `test_zone_has_uuid_trait`

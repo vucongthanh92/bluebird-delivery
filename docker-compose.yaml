@@ -1,0 +1,83 @@
+name: 'local-dev'
+
+services:
+  mysql:
+    container_name: bluebird-delivery-mysql
+    image: mysql:latest
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD:
+      MYSQL_DATABASE:
+    networks:
+      - bluebird-delivery-network
+    volumes:
+      - ./db-dev-init.sql:/docker-entrypoint-initdb.d/db-dev-init.sql
+      - db-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    container_name: bluebird-delivery-redis
+    image: redis:latest
+    ports:
+      - "6380:6379"
+    networks:
+      - bluebird-delivery-network
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  websocket:
+    container_name: bluebird-delivery-websocket
+    build: .
+    ports:
+      - "8080:8080"
+    depends_on:
+      redis:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+    environment:
+      SERVICE_TYPE: websocket
+    networks:
+      - bluebird-delivery-network
+    volumes:
+      - .:/app
+
+  app:
+    container_name: bluebird-delivery-app
+    build: .
+    ports:
+      - "8000:8000"
+    depends_on:
+      redis:
+        condition: service_healthy
+      mysql:
+        condition: service_healthy
+      websocket:
+        condition: service_started
+    environment:
+      SERVICE_TYPE: http
+    networks:
+      - bluebird-delivery-network
+    volumes:
+      - ./storage:/var/www/html/storage
+      - ./public:/var/www/html/public
+
+networks:
+  bluebird-delivery-network:
+    external: false
+
+volumes:
+  db-data:
+    external: false
+  redis-data:
+    external: false
